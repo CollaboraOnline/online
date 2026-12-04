@@ -731,6 +731,11 @@ extraVolumeMounts: []
 # value or a name with a valueFrom reference to a secret or a config map.
 extraEnvVars: []
 
+# Optionally specify a list of init containers, which run in the Collabora pod
+# one after the other before Collabora starts. Each entry takes the plain
+# Kubernetes form, and may mount the volumes from extraVolumes.
+extraInitContainers: []
+
 # Optionally specify a list of extra Kubernetes manifests to deploy with the
 # release. Each entry is rendered through tpl, so values may reference release
 # data. Use this to add provider-specific routing objects (for example an
