@@ -492,6 +492,38 @@ only, and an `emptyDir` volume mounted under `/tmp` covers it.
 Environment variables can also be given under `collabora.env`, which takes the
 same form.
 
+## Extra init containers
+
+`extraInitContainers` lists containers that run in the Collabora pod before
+Collabora starts, one after the other, each time the pod starts. Each entry
+takes the plain Kubernetes form, and it reaches both workload kinds like the
+extra volumes do. Collabora starts only after every init container has finished
+successfully. The chart's `securityContext` and `resources` apply only to the
+Collabora container, so give each init container its own where the cluster
+requires them.
+
+For example, an init container can copy a program into a volume that Collabora
+mounts:
+
+``` yaml
+extraInitContainers:
+  - name: tools
+    image: registry.example.com/tools:1.0
+    command: ["cp", "/tool", "/opt/tools/"]
+    volumeMounts:
+      - name: tools
+        mountPath: /opt/tools
+
+extraVolumes:
+  - name: tools
+    emptyDir: {}
+
+extraVolumeMounts:
+  - name: tools
+    mountPath: /opt/tools
+    readOnly: true
+```
+
 ## Extra objects
 
 The chart templates routing objects for the providers it supports directly: a
