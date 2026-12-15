@@ -187,11 +187,14 @@ chmod -R a+rX "$INSTDIR"/opt/collaboraoffice
 # copy stuff
 ( cd online && DESTDIR="$INSTDIR" make install ) || exit 1
 
-# Build online branding if available
-if test -d online-branding ; then
-  if ! which sass &> /dev/null; then npm install -g sass; fi
-  cd online-branding
-  ./brand.sh $INSTDIR/opt/collaboraoffice $INSTDIR/usr/share/coolwsd/browser/dist CODE # CODE
-  ./brand.sh $INSTDIR/opt/collaboraoffice $INSTDIR/usr/share/coolwsd/browser/dist NC-theme-community # Nextcloud Office
-  cd ..
+# The CODE theme and its Nextcloud flavour, from the online tree.  The online build above
+# installed browser/node_modules, which holds the dart-sass that brand.sh needs.  A branch
+# without browser/branding builds an unbranded image.
+if test -x online/browser/branding/brand.sh ; then
+  ( cd online \
+    && export SASS="$PWD"/browser/node_modules/.bin/sass \
+    && browser/branding/brand.sh "$INSTDIR"/usr/share/coolwsd/browser/dist CODE \
+    && browser/branding/brand.sh "$INSTDIR"/usr/share/coolwsd/browser/dist NC-theme-community ) || exit 1
+else
+  echo "No browser/branding in this branch, the image stays unbranded"
 fi
