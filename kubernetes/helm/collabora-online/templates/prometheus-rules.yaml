@@ -95,7 +95,7 @@ spec:
           summary: "the document {{ $labels.key }} is opened simultaneously on different pods in namespace {{ $labels.namespace }}. Viewers can not see each others."
         `}}
       - alert: "Collabora Error StorageSpaceLow"
-        expr: 'increase(error_storage_space_low[1m]) > 0'
+        expr: 'increase(error_storage_space_low[{{ $.Values.prometheus.rules.defaults.rateInterval }}]) > 0'
         labels:
           severity: "warning"
         {{`
@@ -104,7 +104,7 @@ spec:
         `}}
       {{- range $key, $value := .Values.prometheus.rules.defaults.errorStorageConnections }}
       - alert: "Collabora Error StorageConnection"
-        expr: 'increase(error_storage_connection[1m]) > {{ $value }}'
+        expr: 'increase(error_storage_connection[{{ $.Values.prometheus.rules.defaults.rateInterval }}]) > {{ $value }}'
         labels:
           severity: "{{ $key }}"
         {{`
@@ -113,7 +113,7 @@ spec:
         `}}
       {{- end }}
       - alert: "Collabora Error BadRequest"
-        expr: 'increase(error_bad_request[1m]) > 0'
+        expr: 'increase(error_bad_request[{{ $.Values.prometheus.rules.defaults.rateInterval }}]) > 0'
         labels:
           severity: "warning"
         {{`
@@ -121,7 +121,7 @@ spec:
           summary: "we returned an HTTP bad request to a caller in namespace {{ $labels.namespace }} on pod {{ $labels.pod }}."
         `}}
       - alert: "Collabora Error BadArgument"
-        expr: 'increase(error_bad_argument[1m]) > 0'
+        expr: 'increase(error_bad_argument[{{ $.Values.prometheus.rules.defaults.rateInterval }}]) > 0'
         labels:
           severity: "warning"
         {{`
@@ -147,7 +147,7 @@ spec:
         `}}
       {{- end }}
       - alert: "Collabora Error ParseError"
-        expr: 'increase(error_parse_error[1m]) > 0'
+        expr: 'increase(error_parse_error[{{ $.Values.prometheus.rules.defaults.rateInterval }}]) > 0'
         labels:
           severity: "warning"
         {{`

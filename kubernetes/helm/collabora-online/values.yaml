@@ -100,6 +100,10 @@ prometheus:
     additionalLabels: {}
     defaults:
       enabled: true
+      # Range for functions over range vectors, such as increase(), in the
+      # rules. It needs at least two samples; four times the scrape interval
+      # is safe, e.g. 4m for 60s.
+      rateInterval: 1m
       docs:
         duplicated: 0
         pod:
